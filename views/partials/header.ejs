@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="/">Simple Store</a>
+    <nav>
+      <a href="/products">Products</a>
+      <% if (!currentUser) { %>
+        <a href="/auth/login">Login</a>
+        <a href="/auth/register">Register</a>
+      <% } else { %>
+        <% if (currentUser.isAdmin) { %><a href="/admin">Admin</a><% } %>
+        <form style="display:inline" method="POST" action="/auth/logout"><button class="link-btn" type="submit">Logout</button></form>
+        <span class="muted">Hi, <%= currentUser.name %></span>
+      <% } %>
+    </nav>
+  </div>
+</header>

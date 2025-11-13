@@ -1,0 +1,19 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Simple Store</title><link rel="stylesheet" href="/css/style.css"></head><body>
+<%- include('partials/header') %>
+<main class="container">
+  <section class="hero">
+    <div><h1>Simple Store</h1><p>Handpicked gadgets for everyday use.</p><a class="btn" href="/products">Shop Now</a></div>
+    <img src="/img/hero.png" alt="hero">
+  </section>
+  <section>
+    <h2>Featured</h2>
+    <div class="grid">
+      <% products.forEach(function(p){ %>
+        <div class="card"><img src="<%= p.image %>" alt=""><h3><%= p.name %></h3><p class="price">$<%= p.price %></p><a class="link-btn" href="/product/<%= p.id %>">View</a></div>
+      <% }) %>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>
+</body></html>
